@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
-[![Tests](https://img.shields.io/badge/tests-9%2F9%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-9%2F9%20passing-brightgreen.svg)](dmaker_light/tests/)
 [![Reproducibility](https://img.shields.io/badge/reproducibility-1--command-blue.svg)](run_all.cmd)
 [![Code Style: PEP 8](https://img.shields.io/badge/code%20style-PEP%208-orange.svg)](https://peps.python.org/pep-0008/)
 
@@ -63,16 +63,24 @@ python -m dmaker_light.download_checkpoints
 ```
 
 Optional (for ProjectAirSim Stage B): an Unreal Engine 5.7 install with the
-plugin built.  See `airsim_integration/` and `docs/development/dev_setup_win.md`.
+plugin built.  See `dmaker_light/airsim_integration/STAGE_B_SETUP.md`.
 
 ## Reproduce in one command
 
+Cross-platform (Linux / macOS / Windows):
+
 ```bash
-run_all.cmd                      # full pipeline
-run_all.cmd --skip-train         # use synthetic softmax (faster)
-run_all.cmd --skip-uci           # if no internet for UCI download
-run_all.cmd --skip-geom          # skip Stage B Lite (3D geometric)
-run_all.cmd --skip-train --skip-uci --skip-geom   # algorithm-only, < 5 min
+python run_all.py                                       # full pipeline
+python run_all.py --skip-train                          # use synthetic softmax (faster)
+python run_all.py --skip-uci                            # if no internet for UCI download
+python run_all.py --skip-geom                           # skip Stage B Lite (3D geometric)
+python run_all.py --skip-train --skip-uci --skip-geom   # algorithm-only, < 5 min
+```
+
+Windows users can equivalently use the batch script:
+
+```cmd
+run_all.cmd --skip-train --skip-uci --skip-geom
 ```
 
 Wall-clock estimates on Ryzen AI 9 HX 370 + RTX 5070 laptop:
@@ -168,55 +176,80 @@ the paper (interpretable reliability under collaborative inference).
 ## Directory layout
 
 ```
-
+dmaker_light/                           (repository root)
 ├── README.md                           (this file)
+├── pyproject.toml                      (build + metadata)
+├── requirements.txt                    (floor versions)
+├── requirements-lock.txt               (versions used to publish)
 ├── run_all.cmd                         (one-shot reproduction)
-├── requirements.txt
-├── config.py                           (constants)
-├── core/                               fusion algorithms
-│   ├── bpa.py                          BPA + powerset utilities
-│   ├── maker.py                        Centralized MAKER (upper bound)
-│   ├── d_maker.py                      D-MAKER protocol (this paper)
-│   ├── dempster_consensus.py           Denoeux 2020 baseline
-│   ├── diging.py                       gradient-tracking baseline
-│   ├── bayesian_filter.py              consensus filter baseline
-│   └── majority_vote.py                anchor baseline
-├── topology/
-│   ├── graph.py                        hexagon, line, ring, random graphs
-│   └── jamming.py                      2-UAV stochastic jamming model
-├── inference/
-│   ├── extract_evidence.py             softmax -> BPA conversion
-│   └── reliability.py                  noise-level -> r_i mapping
-├── datasets/
-│   ├── synthetic.py                    L=8 Dirichlet sensors
-│   └── uci_gas.py                      UCI Gas Sensor Array Drift
-├── train/
-│   ├── data_loader.py                  CIFAR-vehicle multi-view loader
-│   ├── resnet.py                       Self-contained ResNet-18 (no torchvision)
-│   └── train_resnet18.py               6 ResNet-18 fine-tuning
-├── eval/
-│   ├── metrics.py                      accuracy, F1, Brier, W-R Sep, Trace
-│   └── stats.py                        Wilcoxon
-├── experiments/
-│   ├── dry_run.py                      Track 1 fast UAV experiment
-│   ├── run_uav_swarm.py                Track 2 real-ResNet-18 UAV experiment
-│   ├── run_synthetic.py                synthetic L=8 Dirichlet experiment
-│   ├── run_uci_gas.py                  UCI gas sensor experiment
-│   ├── run_ablation.py                 5-variant ablation
-│   ├── run_scalability.py              Table 2 communication scalability
-│   ├── run_dynamic.py                  dynamic + async robustness
-│   ├── compose_table4.py               stitch Table 4 from 3 datasets
-│   ├── plot_results.py                 Table 4 row + scatter figure
-│   ├── plot_convergence.py             Figure 1
-│   ├── plot_convergence_rate.py        Figure 6
-│   ├── plot_misspec.py                 Figure 4
-│   └── plot_sensitivity.py             Figure 7
-├── airsim_integration/                 Track 3 ProjectAirSim hooks (optional)
-│   ├── collect_multiview.py
-│   └── scene_swarm_6uav.jsonc
-├── tests/
-│   └── test_core.py                    9 sanity tests
-└── results/                            generated outputs
+├── Dockerfile                          (containerized reproduction)
+├── LICENSE
+├── CITATION.cff
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── .zenodo.json                        (Zenodo archival metadata)
+├── .gitignore
+├── .github/
+│   ├── workflows/tests.yml             (CI: pytest + algorithm-only smoke)
+│   ├── ISSUE_TEMPLATE/
+│   └── pull_request_template.md
+├── docs/
+│   ├── architecture.png
+│   └── architecture.py                 (regenerates the PNG)
+└── dmaker_light/                       (Python package)
+    ├── __init__.py
+    ├── config.py                       (constants)
+    ├── download_checkpoints.py         (fetch pre-trained ResNet-18 weights)
+    ├── core/                           fusion algorithms
+    │   ├── bpa.py                      BPA + powerset utilities
+    │   ├── maker.py                    Centralized MAKER (upper bound)
+    │   ├── d_maker.py                  D-MAKER protocol (this paper)
+    │   ├── dempster_consensus.py       Denoeux 2020 baseline
+    │   ├── diging.py                   gradient-tracking baseline
+    │   ├── bayesian_filter.py          consensus filter baseline
+    │   └── majority_vote.py            anchor baseline
+    ├── topology/
+    │   ├── graph.py                    hexagon, line, ring, random graphs
+    │   └── jamming.py                  2-UAV stochastic jamming model
+    ├── inference/
+    │   ├── extract_evidence.py         softmax -> BPA conversion
+    │   └── reliability.py              noise-level -> r_i mapping
+    ├── datasets/
+    │   ├── synthetic.py                L=8 Dirichlet sensors
+    │   └── uci_gas.py                  UCI Gas Sensor Array Drift
+    ├── train/
+    │   ├── data_loader.py              CIFAR-vehicle multi-view loader
+    │   ├── resnet.py                   Self-contained ResNet-18
+    │   └── train_resnet18.py           6 ResNet-18 fine-tuning
+    ├── eval/
+    │   ├── metrics.py                  accuracy, F1, Brier, W-R Sep, Trace
+    │   └── stats.py                    Wilcoxon
+    ├── experiments/
+    │   ├── dry_run.py                  Track 1 fast UAV experiment
+    │   ├── run_uav_swarm.py            Track 2 real-ResNet-18 UAV experiment
+    │   ├── run_uav_swarm_geometric.py  Track 3 3D geometric renders
+    │   ├── run_synthetic.py            synthetic L=8 Dirichlet experiment
+    │   ├── run_uci_gas.py              UCI gas sensor experiment
+    │   ├── run_ablation.py             5-variant ablation
+    │   ├── run_scalability.py          Table 2 communication scalability
+    │   ├── run_dynamic.py              dynamic + async robustness
+    │   ├── compose_table4.py           stitch Table 4 from 3 datasets
+    │   ├── plot_results.py             Table 4 row + scatter figure
+    │   ├── plot_convergence.py         Figure 1
+    │   ├── plot_convergence_rate.py    Figure 6
+    │   ├── plot_misspec.py             Figure 4
+    │   └── plot_sensitivity.py         Figure 7
+    ├── airsim_integration/             Track 4 ProjectAirSim hooks (optional)
+    │   ├── collect_multiview.py
+    │   ├── geometric_renderer.py
+    │   ├── scene_swarm_6uav.jsonc
+    │   ├── README.md
+    │   └── STAGE_B_SETUP.md
+    └── tests/
+        └── test_core.py                9 sanity tests
+
+results/                                generated outputs (gitignored)
 ```
 
 ## Generated outputs

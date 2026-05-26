@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dmaker_light"
+version = "1.0.0"
+description = "D-MAKER: Distributed Evidential Reasoning for Interpretable Collaborative Inference - full reproduction package"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Haoran Zhang", email = "zhr@stu.xidian.edu.cn" },
+    { name = "Lining Xing", email = "lnxing@xidian.edu.cn" },
+    { name = "Zhijie Zhou" },
+    { name = "Guohui Zhou" },
+    { name = "Wei He" },
+    { name = "Yuanlong Zhang" },
+    { name = "Jun Li" },
+]
+keywords = [
+    "evidential reasoning",
+    "Dempster-Shafer",
+    "distributed inference",
+    "belief rule base",
+    "UAV swarm",
+    "sensor fusion",
+    "interpretability",
+    "reproducibility",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.23,<3.0",
+    "scipy>=1.10,<2.0",
+    "scikit-learn>=1.2,<2.0",
+    "torch>=2.0",
+    "matplotlib>=3.6,<4.0",
+    "pandas>=1.5,<3.0",
+    "networkx>=3.0,<4.0",
+    "tqdm>=4.65,<5.0",
+    "pillow>=9.4",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/MarkusHaoranZhang/dmaker_light"
+Repository = "https://github.com/MarkusHaoranZhang/dmaker_light"
+Issues = "https://github.com/MarkusHaoranZhang/dmaker_light/issues"
+Changelog = "https://github.com/MarkusHaoranZhang/dmaker_light/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["dmaker_light", "dmaker_light.core", "dmaker_light.topology", "dmaker_light.inference", "dmaker_light.datasets", "dmaker_light.train", "dmaker_light.eval", "dmaker_light.experiments", "dmaker_light.airsim_integration", "dmaker_light.tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["dmaker_light/tests"]
+python_files = ["test_*.py"]
+addopts = "-q"

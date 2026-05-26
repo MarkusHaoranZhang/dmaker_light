@@ -5,11 +5,11 @@
 #
 # Run the algorithm-only experiments (no GPU, no training, ~5 min):
 #     docker run --rm -v "$(pwd)/results:/work/results" dmaker_light:1.0 \
-#         run_all.cmd --skip-train --skip-uci
+#         python run_all.py --skip-train --skip-uci --skip-geom
 #
 # Run the full pipeline with GPU (requires nvidia-docker):
 #     docker run --rm --gpus all -v "$(pwd)/results:/work/results" dmaker_light:1.0 \
-#         run_all.cmd
+#         python run_all.py
 #
 # Note: this image does not include the trained ResNet-18 checkpoints.  Inside
 # the container, run ``python -m dmaker_light.download_checkpoints``

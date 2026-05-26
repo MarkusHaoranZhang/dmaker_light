@@ -22,13 +22,12 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import List
 
 import numpy as np
 
 import torch
-import torch.nn as nn
-import torch.optim as optim
+from torch import nn
+from torch import optim
 from torch.utils.data import DataLoader, Dataset
 
 from ..airsim_integration.geometric_renderer import (
@@ -129,7 +128,7 @@ def train_one_uav(
 
 @torch.no_grad()
 def collect_softmaxes(
-    models: List[nn.Module],
+    models: list[nn.Module],
     val_targets: int,
     test_noise: float,
     batch_size: int,
@@ -187,7 +186,7 @@ def main() -> None:
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     summary_path = ckpt_dir / "summary.json"
 
-    models: List[nn.Module] = []
+    models: list[nn.Module] = []
     if args.reuse_checkpoints and summary_path.exists():
         print(f"Reusing checkpoints in {ckpt_dir}")
         summary = json.loads(summary_path.read_text())

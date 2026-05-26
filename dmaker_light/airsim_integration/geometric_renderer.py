@@ -35,7 +35,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 from PIL import Image
@@ -53,8 +53,8 @@ class VehicleSpec:
     length: float
     width: float
     height: float
-    body_color: Tuple[float, float, float]
-    roof_color: Tuple[float, float, float]
+    body_color: tuple[float, float, float]
+    roof_color: tuple[float, float, float]
     n_windows: int
     n_wheels_per_side: int
 
@@ -65,7 +65,7 @@ class VehicleSpec:
 # wheels, roof color, body color saturation), which forces the per-UAV
 # ResNet to learn fine-grained features and creates the per-UAV reliability
 # heterogeneity that motivates the D-MAKER fusion.
-VEHICLE_CLASSES: Tuple[VehicleSpec, ...] = (
+VEHICLE_CLASSES: tuple[VehicleSpec, ...] = (
     # car
     VehicleSpec(length=4.8, width=1.9, height=1.6,
                 body_color=(0.55, 0.45, 0.40), roof_color=(0.45, 0.40, 0.40),
@@ -100,7 +100,7 @@ class CameraPose:
 
 def hexagon_uav_poses(num_uavs: int = 6,
                       ring_radius: float = 14.0,
-                      ring_height: float = 8.0) -> List[CameraPose]:
+                      ring_height: float = 8.0) -> list[CameraPose]:
     """Place num_uavs cameras on a hexagonal ring above the origin.
 
     Each UAV looks at the origin (where the target vehicle sits).  Slight
@@ -124,7 +124,7 @@ def hexagon_uav_poses(num_uavs: int = 6,
     return poses
 
 
-def _build_vehicle_quads(spec: VehicleSpec) -> List[Tuple[np.ndarray, Tuple[float, float, float]]]:
+def _build_vehicle_quads(spec: VehicleSpec) -> list[tuple[np.ndarray, tuple[float, float, float]]]:
     """Return a list of (quad_corners (4,3), color) describing the vehicle.
 
     The vehicle is centred at the origin with its long axis along x.
@@ -132,7 +132,7 @@ def _build_vehicle_quads(spec: VehicleSpec) -> List[Tuple[np.ndarray, Tuple[floa
     wheels.
     """
     L, W, H = spec.length, spec.width, spec.height
-    quads: List[Tuple[np.ndarray, Tuple[float, float, float]]] = []
+    quads: list[tuple[np.ndarray, tuple[float, float, float]]] = []
 
     # Body floor (z = 0)
     quads.append((
@@ -165,7 +165,7 @@ def _build_vehicle_quads(spec: VehicleSpec) -> List[Tuple[np.ndarray, Tuple[floa
 
     # Left and right side faces split into window strips
     win_w = (L * 0.7) / max(spec.n_windows, 1)
-    for side_y, side_normal in [(-W/2, -1), (+W/2, +1)]:
+    for side_y in (-W/2, +W/2):
         # Side body lower half (below windows)
         quads.append((
             np.array([[-L/2, side_y, 0], [+L/2, side_y, 0],
@@ -240,7 +240,7 @@ def _project(points_world: np.ndarray, view_matrix: np.ndarray,
 
 
 def _rasterize_quad(image: np.ndarray, depth_buf: np.ndarray,
-                    screen_quad: np.ndarray, color: Tuple[float, float, float],
+                    screen_quad: np.ndarray, color: tuple[float, float, float],
                     shade: float) -> None:
     """Rasterize a convex quad with depth test + flat shading.
 
@@ -445,13 +445,10 @@ class GeometricMultiView:
     def __len__(self) -> int:
         return len(self._classes)
 
-    def __getitem__(self, i: int) -> Tuple[np.ndarray, int]:
+    def __getitem__(self, i: int) -> tuple[np.ndarray, int]:
         cls = int(self._classes[i])
         if self._cache is not None:
-            if self._n_aug > 1:
-                v = int(self._aug_rng.integers(0, self._n_aug))
-            else:
-                v = 0
+            v = int(self._aug_rng.integers(0, self._n_aug)) if self._n_aug > 1 else 0
             img_arr = self._cache[i, v]
         else:
             spec = VEHICLE_CLASSES[cls]
@@ -476,7 +473,7 @@ def build_uav_geometric_datasets(
     per_uav_noise_levels: Sequence[float],
     n_targets: int = 2400,
     seed: int = 0,
-) -> List[GeometricMultiView]:
+) -> list[GeometricMultiView]:
     """Build one GeometricMultiView dataset per UAV (mirror of build_uav_datasets)."""
     return [
         GeometricMultiView(

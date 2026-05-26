@@ -27,7 +27,7 @@ from ..topology.graph import line_graph, random_graph, ring_graph
 def make_random_evidence(L: int, n_classes: int, seed: int = 0):
     rng = np.random.default_rng(seed)
     bpas = []
-    for i in range(L):
+    for _ in range(L):
         # Slight per-agent perturbation around a common centroid
         alpha = np.array([8.0] + [1.5] * (n_classes - 1))
         rng.shuffle(alpha)

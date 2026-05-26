@@ -28,7 +28,6 @@ import argparse
 import asyncio
 import sys
 from pathlib import Path
-from typing import List
 
 import numpy as np
 
@@ -65,7 +64,7 @@ async def collect(num_targets: int, out_dir: Path) -> None:
 
     try:
         world = World(client, "scene_swarm_6uav.jsonc", delay_after_load_sec=2)
-        uavs: List[Drone] = [Drone(client, world, f"UAV{i}") for i in range(6)]
+        uavs: list[Drone] = [Drone(client, world, f"UAV{i}") for i in range(6)]
 
         # Each UAV's downward camera is the observation channel.
         latest_msgs = [None] * 6

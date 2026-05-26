@@ -25,7 +25,7 @@ import argparse
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 import pandas as pd
@@ -81,7 +81,7 @@ class TrialOutput:
     pred: np.ndarray              # (N,) class predictions
     probs: np.ndarray             # (N, n_classes) singleton probabilities
     final_reliabilities: np.ndarray  # (N, L) per-trial reliability estimates
-    iterations: List[int] = field(default_factory=list)
+    iterations: list[int] = field(default_factory=list)
 
 
 def load_classifiers(
@@ -170,9 +170,9 @@ def collect_softmaxes(
 # Fusion runners (one trial = one (target, seed) combination)
 # ============================================================================ #
 def run_centralized(
-    bpas: List[BPA],
-    reliabilities: List[float],
-    weights: List[np.ndarray],
+    bpas: list[BPA],
+    reliabilities: list[float],
+    weights: list[np.ndarray],
 ) -> tuple[np.ndarray, np.ndarray]:
     """Returns (probs, reliabilities used)."""
     out = centralized_maker(bpas, weights, reliabilities)
@@ -180,9 +180,9 @@ def run_centralized(
 
 
 def run_d_maker(
-    bpas: List[BPA],
-    reliabilities: List[float],
-    weights: List[np.ndarray],
+    bpas: list[BPA],
+    reliabilities: list[float],
+    weights: list[np.ndarray],
     graph,
     gamma: float = 0.5,
     eps: float = 1e-3,
@@ -203,7 +203,7 @@ def run_d_maker(
 
 
 def run_dempster(
-    bpas: List[BPA],
+    bpas: list[BPA],
     graph,
 ) -> np.ndarray:
     out = dempster_consensus(bpas, adjacency=graph.adjacency)
@@ -212,9 +212,9 @@ def run_dempster(
 
 
 def run_diging(
-    bpas: List[BPA],
+    bpas: list[BPA],
     graph,
-    reliabilities: List[float],
+    reliabilities: list[float],
     step_size: float = 0.05,
 ) -> np.ndarray:
     targets = np.stack([b.pignistic() for b in bpas], axis=0)
@@ -228,7 +228,7 @@ def run_diging(
 
 
 def run_bayesian(
-    bpas: List[BPA],
+    bpas: list[BPA],
     graph,
     process_noise: float = 0.1,
 ) -> np.ndarray:
@@ -236,7 +236,7 @@ def run_bayesian(
     return np.stack(out, axis=0).mean(0)
 
 
-def run_majority(bpas: List[BPA]) -> np.ndarray:
+def run_majority(bpas: list[BPA]) -> np.ndarray:
     votes = majority_vote(bpas)
     return votes / votes.sum()
 
@@ -260,7 +260,7 @@ def run_experiment(
     labels: np.ndarray,
     cfg: ExperimentConfig,
     rng_seed_base: int = 0,
-) -> Dict[str, TrialOutput]:
+) -> dict[str, TrialOutput]:
     """Run all fusion methods for cfg.n_seeds different jamming patterns.
 
     softmaxes : (N_targets, L, n_classes)
@@ -282,7 +282,7 @@ def run_experiment(
     n_per_seed = min(cfg.max_targets_per_seed, N_total)
 
     # Per-method storage across all seed-target pairs.
-    storage: Dict[str, dict] = {
+    storage: dict[str, dict] = {
         m: {"pred": [], "probs": [], "rel": [], "iters": [], "labels": []}
         for m in methods
     }
@@ -353,7 +353,7 @@ def run_experiment(
             storage["Majority voting"]["iters"].append(0)
             storage["Majority voting"]["labels"].append(int(lb[t]))
 
-    out: Dict[str, TrialOutput] = {}
+    out: dict[str, TrialOutput] = {}
     for m in methods:
         out[m] = TrialOutput(
             method=m,
@@ -375,7 +375,7 @@ def run_experiment(
 # ============================================================================ #
 # Reporting
 # ============================================================================ #
-def summarize(results: Dict[str, TrialOutput], n_classes: int,
+def summarize(results: dict[str, TrialOutput], n_classes: int,
               corrupted_agents: Sequence[int],
               seed_size: int | None = None) -> pd.DataFrame:
     """Aggregate per-method metrics across all trials.
@@ -440,7 +440,7 @@ def summarize(results: Dict[str, TrialOutput], n_classes: int,
     return pd.DataFrame(rows)
 
 
-def wilcoxon_pairwise(results: Dict[str, TrialOutput], labels: np.ndarray,
+def wilcoxon_pairwise(results: dict[str, TrialOutput], labels: np.ndarray,
                       reference: str = "D-MAKER") -> pd.DataFrame:
     """Per-target signed-rank test of D-MAKER's correctness vs each baseline.
 

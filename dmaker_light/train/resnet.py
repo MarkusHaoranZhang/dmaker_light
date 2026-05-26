@@ -10,10 +10,10 @@ itself works fine.
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Optional
 
 import torch
-import torch.nn as nn
+from torch import nn
 import torch.nn.functional as F
 
 
@@ -81,7 +81,7 @@ class ResNet18(nn.Module):
                 conv1x1(in_planes, planes, stride),
                 nn.BatchNorm2d(planes),
             )
-        layers: List[nn.Module] = [
+        layers: list[nn.Module] = [
             BasicBlock(in_planes, planes, stride=stride, downsample=downsample)
         ]
         for _ in range(1, blocks):

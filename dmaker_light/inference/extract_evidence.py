@@ -48,10 +48,7 @@ def softmax_to_bpa(softmax: np.ndarray, theta_share: float = 0.2) -> BPA:
 
     max_p = float(softmax.max())
     # Normalize uncertainty to [0, 1]: uniform -> 1, one-hot -> 0
-    if n > 1:
-        uncertainty = (1.0 - max_p) / (1.0 - 1.0 / n)
-    else:
-        uncertainty = 0.0
+    uncertainty = (1.0 - max_p) / (1.0 - 1.0 / n) if n > 1 else 0.0
     theta_mass = float(np.clip(theta_share * uncertainty, 0.0, 0.95))
 
     m = np.zeros(num_subsets(n), dtype=np.float64)

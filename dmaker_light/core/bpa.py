@@ -19,7 +19,7 @@ Yang & Xu, "Maximum Likelihood Evidential Reasoning", AIJ 2025.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -31,7 +31,7 @@ def num_subsets(n_classes: int) -> int:
     return 1 << n_classes
 
 
-def all_subsets(n_classes: int) -> List[int]:
+def all_subsets(n_classes: int) -> list[int]:
     """All powerset bitmasks 0..2^N-1 (index 0 is the empty set)."""
     return list(range(num_subsets(n_classes)))
 
@@ -71,11 +71,11 @@ class BPA:
     # Constructors
     # ------------------------------------------------------------------ #
     @classmethod
-    def zeros(cls, n_classes: int) -> "BPA":
+    def zeros(cls, n_classes: int) -> BPA:
         return cls(n_classes, np.zeros(num_subsets(n_classes), dtype=np.float64))
 
     @classmethod
-    def vacuous(cls, n_classes: int) -> "BPA":
+    def vacuous(cls, n_classes: int) -> BPA:
         """All mass on Theta (the 'I don't know' BPA)."""
         m = np.zeros(num_subsets(n_classes), dtype=np.float64)
         m[full_frame_mask(n_classes)] = 1.0
@@ -84,7 +84,7 @@ class BPA:
     @classmethod
     def from_singleton_probs(
         cls, probs: Sequence[float], theta_mass: float = 0.0
-    ) -> "BPA":
+    ) -> BPA:
         """Construct a BPA whose mass is concentrated on singletons + Theta.
 
         ``probs[k]`` is the mass on the singleton ``{theta_{k+1}}``.  ``theta_mass``
@@ -112,7 +112,7 @@ class BPA:
             and self.mass[0] < atol  # no mass on empty set
         )
 
-    def normalized(self) -> "BPA":
+    def normalized(self) -> BPA:
         """Return a copy with negative entries clipped and mass renormalized,
         excluding any mass that fell on the empty set (conflict)."""
         m = np.maximum(self.mass, 0.0)
@@ -171,7 +171,7 @@ class BPA:
     # ------------------------------------------------------------------ #
     # Convenience
     # ------------------------------------------------------------------ #
-    def copy(self) -> "BPA":
+    def copy(self) -> BPA:
         return BPA(self.n_classes, self.mass.copy())
 
     def __repr__(self) -> str:  # pragma: no cover - debug only

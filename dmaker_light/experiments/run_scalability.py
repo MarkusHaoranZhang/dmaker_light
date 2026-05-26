@@ -88,10 +88,7 @@ def measure_diging_rounds(L: int, n_classes: int = 3,
     rng = np.random.default_rng(seed)
     targets = np.zeros((L, n_classes))
     for i in range(L):
-        if i == 0:
-            alpha = np.array([20.0, 1.0, 1.0])
-        else:
-            alpha = np.array([2.0, 1.0, 1.0])
+        alpha = np.array([20.0, 1.0, 1.0]) if i == 0 else np.array([2.0, 1.0, 1.0])
         targets[i] = rng.dirichlet(alpha)
 
     g = ring_graph(L)

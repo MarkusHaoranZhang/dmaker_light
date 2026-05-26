@@ -18,11 +18,10 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import List
 
 import torch
-import torch.nn as nn
-import torch.optim as optim
+from torch import nn
+from torch import optim
 from torch.utils.data import DataLoader, Dataset
 
 from ..config import DEFAULT_NUM_UAVS, N_CLASSES
@@ -139,7 +138,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     device = torch.device(args.device)
 
-    summary: List[dict] = []
+    summary: list[dict] = []
     for i, noise in enumerate(args.noise_levels):
         model = train_one_uav(
             uav_idx=i,

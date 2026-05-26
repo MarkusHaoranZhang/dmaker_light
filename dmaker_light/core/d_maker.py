@@ -15,7 +15,8 @@ Public entry point:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, List, Sequence
+from typing import Callable
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -32,10 +33,10 @@ def exp_decay(gamma: float = 0.5) -> Callable[[int], float]:
 class DMakerResult:
     """Container for D-MAKER's outputs at a single time step."""
 
-    final_bpa: List[BPA]                       # length L: per-agent final ERPS
+    final_bpa: list[BPA]                       # length L: per-agent final ERPS
     iterations: int                            # number of iterations executed
-    history_mass: List[List[BPA]]              # [k][i] -> BPA at iter k for agent i
-    history_reliability: List[List[float]]     # [k][i] -> reliability estimate
+    history_mass: list[list[BPA]]              # [k][i] -> BPA at iter k for agent i
+    history_reliability: list[list[float]]     # [k][i] -> reliability estimate
     converged: bool                            # whether stopping criterion was met
 
 
@@ -160,13 +161,13 @@ class DMaker:
         phi = exp_decay(self.gamma)
 
         # Iteration k = 0 : initialize ERPS distributions (Eq. (3))
-        current_m: List[BPA] = [
+        current_m: list[BPA] = [
             initial_mass(bpas[i], weights[i], reliabilities[i]) for i in range(L)
         ]
-        current_r: List[float] = list(map(float, reliabilities))
+        current_r: list[float] = list(map(float, reliabilities))
 
-        history_mass: List[List[BPA]] = [list(b.copy() for b in current_m)]
-        history_r: List[List[float]] = [list(current_r)]
+        history_mass: list[list[BPA]] = [[b.copy() for b in current_m]]
+        history_r: list[list[float]] = [list(current_r)]
 
         converged = False
         iter_count = 0
@@ -175,8 +176,8 @@ class DMaker:
             prev_m = current_m
             prev_r = list(current_r)
 
-            new_m: List[BPA] = []
-            new_r: List[float] = []
+            new_m: list[BPA] = []
+            new_r: list[float] = []
             max_delta = 0.0
 
             for i in range(L):
@@ -231,8 +232,7 @@ class DMaker:
 
                 # Track max change for stopping criterion (Eq. (14))
                 delta = float(np.abs(new_m[i].mass - prev_m[i].mass).max())
-                if delta > max_delta:
-                    max_delta = delta
+                max_delta = max(max_delta, delta)
 
             current_m = new_m
             current_r = new_r

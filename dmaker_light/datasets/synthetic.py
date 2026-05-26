@@ -18,7 +18,7 @@ conditions.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -82,7 +82,7 @@ class SyntheticEvidence:
 
     softmaxes: np.ndarray
     labels: np.ndarray
-    reliability_types: Tuple[str, ...]
+    reliability_types: tuple[str, ...]
     confusion_matrices: np.ndarray
 
 
@@ -151,7 +151,7 @@ def generate_dataset(
     n_timesteps: int = 10,
     reliability_types: Sequence[str] = DEFAULT_RELIABILITY_TYPES,
     seed: int = 0,
-) -> Tuple[np.ndarray, np.ndarray, Tuple[str, ...]]:
+) -> tuple[np.ndarray, np.ndarray, tuple[str, ...]]:
     """Build a flat (N, L, n_classes) array of softmaxes for downstream fusion.
 
     Returns
@@ -172,7 +172,7 @@ def generate_dataset(
     return sm, lb, tuple(reliability_types)
 
 
-def reliability_priors(reliability_types: Sequence[str]) -> List[float]:
+def reliability_priors(reliability_types: Sequence[str]) -> list[float]:
     """Map reliability types to initial r_i in [0, 1).
 
     These mirror the per-UAV reliability map but are appropriate for the

@@ -18,7 +18,7 @@ quality from momentary reliability and assumes conditional independence.
 
 from __future__ import annotations
 
-from typing import List, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -36,7 +36,7 @@ def bayesian_consensus(
     process_noise: float = 0.1,
     max_iters: int = 200,
     epsilon: float = 1e-3,
-) -> List[np.ndarray]:
+) -> list[np.ndarray]:
     """Average-consensus filter on log-likelihoods.
 
     Parameters

@@ -126,7 +126,7 @@ def run_async_delay(graph, bpas, rels, weights, max_delay=3,
     rng = np.random.default_rng(seed)
 
     current_m = [initial_mass(bpas[i], weights[i], rels[i]) for i in range(L)]
-    history_m = [list(b.copy() for b in current_m)]
+    history_m = [[b.copy() for b in current_m]]
     cen = centralized_maker(bpas, weights, rels)
     cen_pig = cen.pignistic()
 

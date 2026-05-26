@@ -12,7 +12,7 @@ is further multiplied by the jamming reliability floor (see ``topology/jamming.p
 
 from __future__ import annotations
 
-from typing import List, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -33,5 +33,5 @@ def reliability_from_noise(noise_level: float, r_max: float = 0.95,
 
 
 def initial_reliabilities(noise_levels: Sequence[float] = DEFAULT_NOISE_LEVELS,
-                          ) -> List[float]:
+                          ) -> list[float]:
     return [reliability_from_noise(n) for n in noise_levels]

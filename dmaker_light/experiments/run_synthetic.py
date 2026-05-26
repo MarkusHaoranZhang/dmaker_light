@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List
 
 import numpy as np
 import pandas as pd
@@ -58,7 +57,7 @@ class TrialOutput:
     pred: np.ndarray
     probs: np.ndarray
     final_reliabilities: np.ndarray
-    iterations: List[int]
+    iterations: list[int]
 
 
 def _run_one_target(softmax_vec, weights, rels, graph, methods_out, label):
@@ -128,7 +127,7 @@ def run_experiment(
     n_trials: int,
     n_timesteps: int,
     seed_base: int,
-) -> Dict[str, TrialOutput]:
+) -> dict[str, TrialOutput]:
     """Run all 6 methods on 50 trials of the synthetic L=8 dataset."""
     softmaxes, labels, types = generate_dataset(
         n_trials=n_trials, n_timesteps=n_timesteps, seed=seed_base,

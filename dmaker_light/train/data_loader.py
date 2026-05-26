@@ -34,7 +34,6 @@ import tarfile
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Tuple
 
 import numpy as np
 from PIL import Image
@@ -56,7 +55,7 @@ class ViewSpec:
     noise_std: float
 
 
-def hexagon_view_specs(num_uavs: int = DEFAULT_NUM_UAVS) -> List[ViewSpec]:
+def hexagon_view_specs(num_uavs: int = DEFAULT_NUM_UAVS) -> list[ViewSpec]:
     """6 UAVs around a hexagon -> 6 view orientations 60 degrees apart."""
     specs = []
     for i in range(num_uavs):
@@ -87,7 +86,7 @@ def _ensure_cifar10(root: Path) -> Path:
     return cifar_dir
 
 
-def _load_cifar_split(cifar_dir: Path, train: bool) -> Tuple[np.ndarray, np.ndarray]:
+def _load_cifar_split(cifar_dir: Path, train: bool) -> tuple[np.ndarray, np.ndarray]:
     """Return (images, labels) where images are (N, 32, 32, 3) uint8."""
     if train:
         files = [cifar_dir / f"data_batch_{i}" for i in range(1, 6)]
@@ -186,7 +185,7 @@ class CIFARVehicleMultiView:
         self.images, self.cifar_labels = _load_cifar_split(cifar_dir, train)
         # CIFAR-10: class 1 = automobile, 9 = truck.  We map automobile -> car
         # (target class 0) and truck -> truck/bus/van (target classes 1/2/3).
-        self.items: List[Tuple[int, int]] = []  # (cifar_index, target_class)
+        self.items: list[tuple[int, int]] = []  # (cifar_index, target_class)
         for idx, label in enumerate(self.cifar_labels):
             if label == 1:
                 self.items.append((idx, 0))    # car
@@ -196,11 +195,11 @@ class CIFARVehicleMultiView:
                 self.items.append((idx, 3))    # van (deformed truck)
         # Balance the four classes
         rng = np.random.default_rng(0 if train else 1)
-        per_class: dict[int, list[Tuple[int, int]]] = {c: [] for c in range(N_CLASSES)}
+        per_class: dict[int, list[tuple[int, int]]] = {c: [] for c in range(N_CLASSES)}
         for cifar_idx, cls in self.items:
             per_class[cls].append((cifar_idx, cls))
         n = min(len(v) for v in per_class.values())
-        balanced: List[Tuple[int, int]] = []
+        balanced: list[tuple[int, int]] = []
         for cls in range(N_CLASSES):
             idxs = rng.permutation(len(per_class[cls]))[:n]
             balanced.extend(per_class[cls][i] for i in idxs)
@@ -215,7 +214,7 @@ class CIFARVehicleMultiView:
     def __len__(self) -> int:
         return len(self.items)
 
-    def __getitem__(self, i: int) -> Tuple[np.ndarray, int]:
+    def __getitem__(self, i: int) -> tuple[np.ndarray, int]:
         cifar_idx, cls = self.items[i]
         img_arr = self.images[cifar_idx]
         img = Image.fromarray(img_arr)
@@ -228,9 +227,9 @@ class CIFARVehicleMultiView:
 def build_uav_datasets(
     root: str | Path,
     train: bool,
-    per_uav_noise_levels: Tuple[float, ...],
+    per_uav_noise_levels: tuple[float, ...],
     download: bool = True,
-) -> List[CIFARVehicleMultiView]:
+) -> list[CIFARVehicleMultiView]:
     """Build one dataset per UAV with that UAV's specific view + noise level."""
     specs = hexagon_view_specs(len(per_uav_noise_levels))
     return [

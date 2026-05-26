@@ -59,10 +59,7 @@ def trajectory_6uav_hexagon() -> tuple[list[list[BPA]], list[list[float]], np.nd
     # Most UAVs (0..3) favor class 0, UAVs 4-5 (jammed-equivalent) conflict.
     probs = []
     for i in range(L):
-        if i < 4:
-            v = rng.dirichlet([10, 1, 1, 1])
-        else:
-            v = rng.dirichlet([1, 10, 1, 1])
+        v = rng.dirichlet([10, 1, 1, 1]) if i < 4 else rng.dirichlet([1, 10, 1, 1])
         probs.append(BPA.from_singleton_probs(v))
     weights = [variable_weights_uniform(n_classes) for _ in range(L)]
     rels = initial_reliabilities(DEFAULT_NOISE_LEVELS)

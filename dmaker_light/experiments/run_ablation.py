@@ -15,7 +15,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List
+from typing import Callable
 
 import numpy as np
 import pandas as pd
@@ -52,7 +52,7 @@ def _initial_mass_no_residual(bpa: BPA, weights: np.ndarray, r: float) -> BPA:
     return BPA(n, m).normalized()
 
 
-def _algebraic_average_fusion(bpas: List[BPA]) -> np.ndarray:
+def _algebraic_average_fusion(bpas: list[BPA]) -> np.ndarray:
     """Variant (iv): plain mean of pignistic distributions."""
     pigs = np.stack([b.pignistic() for b in bpas], axis=0)
     return pigs.mean(0)
@@ -94,7 +94,7 @@ def _run_no_residual(bpas, rels, weights, graph):
     current = m0
     current_r = list(map(float, rels))
     history_r = [list(current_r)]
-    for k in range(50):
+    for _ in range(50):
         prev = current
         prev_r = list(current_r)
         new_m = []
@@ -156,7 +156,7 @@ def run_ablation(cfg: AblationConfig) -> pd.DataFrame:
     rels0 = jam.degrade_reliability(initial_reliabilities(DEFAULT_NOISE_LEVELS))
     weights = [variable_weights_uniform(N_CLASSES) for _ in range(L)]
 
-    variants: Dict[str, Callable] = {
+    variants: dict[str, Callable] = {
         "Full D-MAKER": _run_full_dmaker,
         "w/o reliability distinction": _run_no_reliability,
         "w/o dependence modeling": _run_no_dependence,
@@ -164,7 +164,7 @@ def run_ablation(cfg: AblationConfig) -> pd.DataFrame:
         "Algebraic averaging": _run_algebraic,
     }
 
-    storage: Dict[str, dict] = {v: {"probs": [], "preds": [], "rels": [], "labels": []}
+    storage: dict[str, dict] = {v: {"probs": [], "preds": [], "rels": [], "labels": []}
                                 for v in variants}
     for s in range(cfg.n_seeds):
         rng = np.random.default_rng(s)

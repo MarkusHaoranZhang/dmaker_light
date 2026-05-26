@@ -23,7 +23,7 @@ produce.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -38,7 +38,7 @@ class JammingPolicy:
     drop_rate: float = 0.6                  # P(packet dropped) per timestep
     reliability_floor: float = 0.3          # multiplicative cap on r_i
 
-    def degrade_reliability(self, base_reliability: Sequence[float]) -> List[float]:
+    def degrade_reliability(self, base_reliability: Sequence[float]) -> list[float]:
         """Apply the multiplicative reliability floor to jammed agents."""
         out = list(map(float, base_reliability))
         for k in self.jammed_agents:
@@ -49,7 +49,7 @@ class JammingPolicy:
         self,
         bpas: Sequence[BPA],
         rng: np.random.Generator,
-    ) -> List[BPA]:
+    ) -> list[BPA]:
         """Apply per-timestep packet drop to jammed agents' outputs.
 
         A dropped packet is replaced by a vacuous BPA (full mass on Theta),
@@ -59,7 +59,7 @@ class JammingPolicy:
         D-MAKER to recover gracefully from intermittent jamming, as discussed
         in Section 5.5 of the paper.
         """
-        out: List[BPA] = []
+        out: list[BPA] = []
         for i, b in enumerate(bpas):
             if i in self.jammed_agents and rng.random() < self.drop_rate:
                 out.append(BPA.vacuous(b.n_classes))

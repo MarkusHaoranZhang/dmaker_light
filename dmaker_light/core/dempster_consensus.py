@@ -26,7 +26,7 @@ This is the *distributed evidence reasoning* baseline.  It distributes the
 
 from __future__ import annotations
 
-from typing import List, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -66,7 +66,7 @@ def dempster_consensus(
     adjacency: np.ndarray,
     max_iters: int = 50,
     epsilon: float = 1e-3,
-) -> List[BPA]:
+) -> list[BPA]:
     """Iterative pairwise-Dempster protocol over the communication graph.
 
     At each iteration, every agent updates its local BPA by Dempster-combining
@@ -87,7 +87,7 @@ def dempster_consensus(
 
     for _ in range(max_iters):
         prev = current
-        new_state: List[BPA] = []
+        new_state: list[BPA] = []
         max_delta = 0.0
         for i in range(L):
             acc = prev[i]
@@ -96,8 +96,7 @@ def dempster_consensus(
                     acc = dempster_pairwise(acc, prev[j], inter_table=inter)
             new_state.append(acc)
             delta = float(np.abs(new_state[i].mass - prev[i].mass).max())
-            if delta > max_delta:
-                max_delta = delta
+            max_delta = max(max_delta, delta)
         current = new_state
         if max_delta < epsilon:
             break

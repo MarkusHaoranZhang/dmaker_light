@@ -30,7 +30,7 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Sequence, Tuple
+from collections.abc import Sequence
 
 import numpy as np
 
@@ -82,7 +82,7 @@ def _ensure_dataset(root: Path, force_download: bool = False) -> Path:
     return target
 
 
-def _parse_batch_file(path: Path) -> Tuple[np.ndarray, np.ndarray]:
+def _parse_batch_file(path: Path) -> tuple[np.ndarray, np.ndarray]:
     """Parse one batchN.dat file (libsvm-like sparse format).
 
     Each line is: ``<label>;<concentration> 1:<v1> 2:<v2> ... 128:<v128>``
@@ -91,7 +91,7 @@ def _parse_batch_file(path: Path) -> Tuple[np.ndarray, np.ndarray]:
     """
     feats = []
     labels = []
-    with open(path, "r") as f:
+    with open(path) as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -160,7 +160,7 @@ def fit_per_sensor_classifiers(
     train_features: np.ndarray,
     train_labels: np.ndarray,
     reg: float = 1e-3,
-) -> List[GaussianSensorClassifier]:
+) -> list[GaussianSensorClassifier]:
     """Fit one logistic-regression classifier per sensor on the training data.
 
     train_features : (N, 16, 8)
@@ -172,7 +172,7 @@ def fit_per_sensor_classifiers(
 
     N, S, F = train_features.shape
     assert S == N_SENSORS and F == FEATURES_PER_SENSOR
-    classifiers: List[GaussianSensorClassifier] = []
+    classifiers: list[GaussianSensorClassifier] = []
     for s in range(N_SENSORS):
         X = train_features[:, s, :]
         y = train_labels

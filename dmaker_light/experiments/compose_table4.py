@@ -117,9 +117,11 @@ def main() -> None:
         print(f"  skip {uav_path}")
 
     out_path = results / "table4_full.tex"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(blocks))
     print(f"\nWrote {out_path}\n")
-    print(out_path.read_text())
+    if out_path.read_text():
+        print(out_path.read_text())
 
 
 if __name__ == "__main__":

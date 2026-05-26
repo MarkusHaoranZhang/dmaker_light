@@ -1,0 +1,62 @@
+﻿name: tests
+
+# Continuous-integration smoke tests for the D-MAKER reproduction package.
+# Runs the unit-test suite plus the algorithm-only end-to-end pipeline on every
+# push and pull request, on Ubuntu and Windows, against Python 3.10/3.11/3.12.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "**"
+      - ".github/workflows/tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: unit tests (${{ matrix.os }} / py${{ matrix.python-version }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy scipy scikit-learn pandas matplotlib pillow networkx tqdm pyyaml pytest
+          # CPU-only torch keeps the runner footprint small
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Run unit tests
+        run: python -m pytest dmaker/tests/ -v
+
+      - name: Algorithm-only smoke run
+        run: |
+          python -m dmaker.experiments.run_synthetic --trials 5 --timesteps 5 --output results/_ci_synthetic.csv
+          python -m dmaker.experiments.dry_run --seeds 3 --targets 30 --output results/_ci_uav.csv
+          python -m dmaker.experiments.run_ablation --seeds 3 --targets 30 --output results/_ci_ablation.csv
+
+      - name: Upload CSVs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-results-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: results/_ci_*.csv
+          retention-days: 7

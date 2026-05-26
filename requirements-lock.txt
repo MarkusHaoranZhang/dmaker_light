@@ -1,0 +1,20 @@
+# Exact dependency versions used to produce the numbers in the paper.
+# Tested on Windows 11 + CUDA 12.8 + Python 3.13.9.
+#
+# Reproduce with:
+#     python -m pip install -r requirements-lock.txt
+#
+# torch is a placeholder: install the matching CUDA build for your platform.
+# We used PyTorch 2.12 with CUDA 12.8.  A stable >= 2.0 build is sufficient.
+
+numpy==2.3.5
+scipy==1.17.1
+scikit-learn==1.8.0
+torch>=2.0
+matplotlib==3.10.8
+pandas==2.3.3
+networkx==3.5
+tqdm==4.67.3
+pillow==12.0.0
+pyyaml==6.0.3
+pytest==7.4.4

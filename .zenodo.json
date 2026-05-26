@@ -1,0 +1,29 @@
+{
+  "title": "D-MAKER: Distributed Evidential Reasoning for Interpretable Collaborative Inference",
+  "description": "Reference implementation and full experimental reproduction package for the D-MAKER framework. Reproduces every figure and table in Sections 5.1.1, 5.2, 5.3, 5.4, and 5.5 of the associated paper, across three datasets (synthetic Dirichlet sensors, UCI Gas Sensor Array Drift, simulated UAV swarm) and three rendering paths for the UAV experiment (synthetic softmax, real ResNet-18 on CIFAR-vehicle, real ResNet-18 on 3D geometric renders). Includes 30-seed runs, Wilcoxon signed-rank significance testing, and a one-command end-to-end reproduction script.",
+  "creators": [
+    {"name": "Zhang, Haoran"},
+    {"name": "Xing, Lining"},
+    {"name": "Zhou, Zhijie"},
+    {"name": "Zhou, Guohui"},
+    {"name": "He, Wei"},
+    {"name": "Zhang, Yuanlong"},
+    {"name": "Li, Jun"}
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "keywords": [
+    "evidential reasoning",
+    "Dempster-Shafer",
+    "distributed inference",
+    "belief rule base",
+    "UAV swarm",
+    "sensor fusion",
+    "reliability",
+    "interpretability",
+    "reproducibility"
+  ],
+  "version": "1.0.0",
+  "language": "eng"
+}

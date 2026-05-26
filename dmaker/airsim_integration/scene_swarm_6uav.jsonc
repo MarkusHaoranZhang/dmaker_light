@@ -1,0 +1,65 @@
+// Scene config for the D-MAKER 6-UAV collaborative target identification
+// experiment.  Drops 6 quadrotors at the vertices of a 60-meter-diameter
+// horizontal hexagon at 25m altitude, looking inward toward the origin where
+// ground vehicle targets are spawned.
+//
+// Used by airsim_integration/collect_multiview.py to capture multi-view
+// renders that replace the synthetic CIFAR-vehicles dataset in stage B.
+{
+  "id": "DMakerSwarm6UAV",
+  "actors": [
+    {
+      "type": "robot",
+      "name": "UAV0",
+      "origin": { "xyz": "30.0   0.0  -25.0", "rpy-deg": "0 -15 180" },
+      "robot-config": "robot_quadrotor_fastphysics.jsonc"
+    },
+    {
+      "type": "robot",
+      "name": "UAV1",
+      "origin": { "xyz": "15.0  25.98  -25.0", "rpy-deg": "0 -15 240" },
+      "robot-config": "robot_quadrotor_fastphysics.jsonc"
+    },
+    {
+      "type": "robot",
+      "name": "UAV2",
+      "origin": { "xyz": "-15.0  25.98  -25.0", "rpy-deg": "0 -15 300" },
+      "robot-config": "robot_quadrotor_fastphysics.jsonc"
+    },
+    {
+      "type": "robot",
+      "name": "UAV3",
+      "origin": { "xyz": "-30.0   0.0   -25.0", "rpy-deg": "0 -15 0" },
+      "robot-config": "robot_quadrotor_fastphysics.jsonc"
+    },
+    {
+      "type": "robot",
+      "name": "UAV4",
+      "origin": { "xyz": "-15.0 -25.98  -25.0", "rpy-deg": "0 -15 60" },
+      "robot-config": "robot_quadrotor_fastphysics.jsonc"
+    },
+    {
+      "type": "robot",
+      "name": "UAV5",
+      "origin": { "xyz": "15.0 -25.98  -25.0", "rpy-deg": "0 -15 120" },
+      "robot-config": "robot_quadrotor_fastphysics.jsonc"
+    }
+  ],
+  "clock": {
+    "type": "steppable",
+    "step-ns": 3000000,
+    "real-time-update-rate": 3000000,
+    "pause-on-start": false
+  },
+  "home-geo-point": {
+    "latitude": 47.641468,
+    "longitude": -122.140165,
+    "altitude": 122.0
+  },
+  "segmentation": {
+    "initialize-ids": true,
+    "ignore-existing": false,
+    "use-owner-name": true
+  },
+  "scene-type": "UnrealNative"
+}

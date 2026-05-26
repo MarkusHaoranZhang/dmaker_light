@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+venv/
+.venv/
+env/
+.env
+
+# Datasets (large, regenerable)
+data/
+**/data/cifar/
+**/data/uci_gas/
+**/data/airsim_renders/
+
+# Trained checkpoints (large, regenerable; release as a separate artifact)
+checkpoints/
+checkpoints_geometric/
+*.pt
+*.pth
+
+# Generated experiment outputs
+results/
+*.csv
+*.tex
+*.pdf
+!docs/**/*.pdf
+!architecture.png
+
+# Stage B installers (UE5, optional)
+stage_b_installers/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -215,7 +215,7 @@ the paper (interpretable reliability under collaborative inference).
 │   ├── collect_multiview.py
 │   └── scene_swarm_6uav.jsonc
 ├── tests/
-│   └── test_core.py                    8 sanity tests
+│   └── test_core.py                    9 sanity tests
 └── results/                            generated outputs
 ```
 

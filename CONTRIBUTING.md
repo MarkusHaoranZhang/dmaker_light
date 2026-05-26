@@ -30,7 +30,7 @@ python -m pip install pytest ruff
 Run the unit tests:
 
 ```bash
-python -m pytest tests/ -v
+python -m pytest dmaker_light/tests/ -v
 ```
 
 Run the algorithm-only end-to-end pipeline (~5 minutes, no GPU, no internet):
@@ -53,7 +53,7 @@ run_all.cmd --skip-train --skip-uci --skip-geom
 
 ## Pull request checklist
 
-- [ ] Unit tests pass (`pytest tests/`).
+- [ ] Unit tests pass (`pytest dmaker_light/tests/`).
 - [ ] If you changed a fusion algorithm, the test
       ``test_dmaker_matches_centralized_on_line_graph`` still passes.
 - [ ] If you changed a metric, you re-ran the corresponding experiment and

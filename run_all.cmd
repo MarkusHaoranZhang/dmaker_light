@@ -7,7 +7,7 @@ REM   5.3    Ablation             (Table 3)
 REM   5.4    Comparative          (Table 4, Figure 5)
 REM   5.5    Extended studies     (Figures 4, 6, 7 + Table 2 + dynamic+async)
 REM
-REM Run from the repo root (one level above paper_experiments\):
+REM Run from the repo root (the dmaker_light folder containing this script):
 REM     run_all.cmd
 REM
 REM Optional flags:

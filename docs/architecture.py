@@ -1,8 +1,6 @@
 ﻿"""Render a top-level architecture diagram for the D-MAKER reproduction package.
 
 Run:
-    python -m dmaker.docs.architecture
-or simply:
     python docs/architecture.py
 
 Writes ``architecture.png`` next to this module.  The diagram is a

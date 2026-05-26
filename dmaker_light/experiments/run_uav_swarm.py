@@ -23,8 +23,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Sequence
@@ -33,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 from ..config import DEFAULT_NUM_UAVS, N_CLASSES
-from ..core.bpa import BPA, full_frame_mask
+from ..core.bpa import BPA
 from ..core.bayesian_filter import bayesian_consensus
 from ..core.d_maker import DMaker
 from ..core.dempster_consensus import dempster_consensus

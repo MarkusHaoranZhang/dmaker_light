@@ -24,11 +24,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ..core.bpa import BPA, num_subsets
+from ..core.bpa import BPA
 from ..core.d_maker import DMaker
-from ..core.diging import diging
 from ..core.maker import centralized_maker
-from ..inference.extract_evidence import softmax_to_bpa, variable_weights_uniform
+from ..inference.extract_evidence import variable_weights_uniform
 from ..topology.graph import ring_graph
 
 def measure_dmaker_rounds(L: int, n_classes: int = 3,

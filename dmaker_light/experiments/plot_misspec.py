@@ -18,10 +18,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from ..config import N_CLASSES
-from ..core.bpa import BPA
 from ..core.d_maker import DMaker
 from ..core.maker import centralized_maker
-from ..eval.metrics import brier_score
 from ..inference.extract_evidence import softmax_to_bpa, variable_weights_uniform
 from ..inference.reliability import DEFAULT_NOISE_LEVELS, initial_reliabilities
 from ..topology.graph import hexagon_ring

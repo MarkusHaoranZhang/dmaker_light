@@ -51,8 +51,7 @@ def dempster_pairwise(m_i: BPA, m_j: BPA,
     outer = np.outer(m_i.mass, m_j.mass)
     np.add.at(out, inter_table.ravel(), outer.ravel())
 
-    # Conflict (mass on empty set) -> normalize away
-    conflict = out[0]
+    # Conflict (mass on empty set) is normalised away
     out[0] = 0.0
     s_remain = out.sum()
     if s_remain <= EPS:

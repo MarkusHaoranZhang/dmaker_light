@@ -16,7 +16,7 @@ Notation (matches the paper):
 
 from __future__ import annotations
 
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
 
@@ -26,7 +26,6 @@ from .bpa import (
     full_frame_mask,
     intersection_table,
     num_subsets,
-    singleton_mask,
 )
 
 

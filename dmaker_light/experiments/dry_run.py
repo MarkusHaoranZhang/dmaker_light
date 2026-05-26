@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from .run_uav_swarm import ExperimentConfig, run_experiment, summarize, wilcoxon_pairwise
-from ..config import DEFAULT_NUM_UAVS, N_CLASSES
+from ..config import N_CLASSES
 from ..topology.jamming import default_uav_jamming
 
 

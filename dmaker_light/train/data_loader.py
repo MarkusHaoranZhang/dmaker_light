@@ -29,18 +29,17 @@ Implementation note:
 
 from __future__ import annotations
 
-import os
 import pickle
 import tarfile
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Sequence, Tuple
+from typing import List, Tuple
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image
 
-from ..config import CLASS_NAMES, DEFAULT_NUM_UAVS, N_CLASSES
+from ..config import DEFAULT_NUM_UAVS, N_CLASSES
 
 # CIFAR-10 source (same archive that torchvision points to)
 CIFAR10_URL = "https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz"

@@ -12,7 +12,6 @@ the extended studies (Section 5.5 of the paper).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
 
 import numpy as np
 

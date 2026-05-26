@@ -21,13 +21,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
-from dataclasses import dataclass
 from pathlib import Path
 from typing import List
 
 import numpy as np
-import pandas as pd
 
 import torch
 import torch.nn as nn
@@ -38,7 +35,7 @@ from ..airsim_integration.geometric_renderer import (
     GeometricMultiView,
     build_uav_geometric_datasets,
 )
-from ..config import DEFAULT_NUM_UAVS, N_CLASSES
+from ..config import N_CLASSES
 from ..inference.reliability import DEFAULT_NOISE_LEVELS
 from ..topology.jamming import default_uav_jamming
 from ..train.resnet import make_resnet18

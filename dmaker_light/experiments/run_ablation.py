@@ -13,24 +13,20 @@ and Conflict Traceability, mirroring the layout of Table 3.
 from __future__ import annotations
 
 import argparse
-from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Dict, List, Sequence
+from typing import Callable, Dict, List
 
 import numpy as np
 import pandas as pd
 
 from ..config import N_CLASSES
-from ..core.bpa import BPA, full_frame_mask, num_subsets
+from ..core.bpa import BPA, num_subsets
 from ..core.d_maker import DMaker
-from ..core.maker import initial_mass
 from ..eval.metrics import (
     brier_score,
     conflict_traceability,
-    weight_reliability_separation,
 )
-from ..eval.stats import wilcoxon_compare
 from ..inference.extract_evidence import softmax_to_bpa, variable_weights_uniform
 from ..inference.reliability import DEFAULT_NOISE_LEVELS, initial_reliabilities
 from ..topology.graph import hexagon_ring
@@ -186,17 +182,10 @@ def run_ablation(cfg: AblationConfig) -> pd.DataFrame:
     rows = []
     for name, st in storage.items():
         probs = np.stack(st["probs"], 0)
-        preds = np.array(st["preds"])
         labels = np.array(st["labels"])
         rels_mat = np.stack(st["rels"], 0)
 
-        brier = brier_score(labels, probs)
-        if np.isnan(rels_mat).all():
-            traceab = float("nan")
-        else:
-            traceab = conflict_traceability(rels_mat, jam.jammed_agents)
-
-        # Compute std across seeds for Brier (paper reports +/- one std)
+        # Compute per-seed Brier and traceability (paper reports mean +/- std)
         per_seed_brier = []
         per_seed_trace = []
         n = cfg.targets_per_seed

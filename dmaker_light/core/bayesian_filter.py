@@ -22,7 +22,7 @@ from typing import List, Sequence
 
 import numpy as np
 
-from .bpa import BPA, EPS, num_subsets, subset_size
+from .bpa import BPA, EPS
 
 
 def _bpa_to_singleton(bpa: BPA) -> np.ndarray:

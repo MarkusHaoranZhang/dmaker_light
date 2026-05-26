@@ -1,4 +1,4 @@
-﻿"""Reproduce the dynamic-topology and asynchronous-delay experiments
+"""Reproduce the dynamic-topology and asynchronous-delay experiments
 (paper Section 5.5, last paragraph).
 
 Two regimes are evaluated:
@@ -14,9 +14,7 @@ transient oscillations that eventually settle.
 from __future__ import annotations
 
 import argparse
-from collections import deque
 from pathlib import Path
-from typing import List
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -26,7 +24,11 @@ from ..core.d_maker import DMaker
 from ..core.maker import centralized_maker, initial_mass, pairwise_combine
 from ..core.bpa import intersection_table
 from ..inference.extract_evidence import variable_weights_uniform
-from ..topology.graph import hexagon_ring
+
+
+def _phi_default(d: float) -> float:
+    """Default Local-Markov dependence kernel ``phi(d) = exp(-0.5 * d)``."""
+    return float(np.exp(-0.5 * d))
 
 
 def synthetic_evidence(L: int, n_classes: int, seed: int):
@@ -68,7 +70,7 @@ def run_dynamic_topology(graph, bpas, rels, weights, drop_rate=0.30,
     L = graph.L
     n_classes = bpas[0].n_classes
     inter = intersection_table(n_classes)
-    phi = lambda d: float(np.exp(-0.5 * d))
+    phi = _phi_default
     rng = np.random.default_rng(seed)
 
     # Init
@@ -120,7 +122,7 @@ def run_async_delay(graph, bpas, rels, weights, max_delay=3,
     L = graph.L
     n_classes = bpas[0].n_classes
     inter = intersection_table(n_classes)
-    phi = lambda d: float(np.exp(-0.5 * d))
+    phi = _phi_default
     rng = np.random.default_rng(seed)
 
     current_m = [initial_mass(bpas[i], weights[i], rels[i]) for i in range(L)]
@@ -221,7 +223,7 @@ def main() -> None:
                          len(d_dynamic))
     async_to_thresh = next((k for k, d in enumerate(d_async) if d < 1e-5),
                            len(d_async))
-    print(f"\nIterations to threshold 1e-5:")
+    print("\nIterations to threshold 1e-5:")
     print(f"  Static : {static_to_thresh}")
     print(f"  Dynamic: {dyn_to_thresh}  (slowdown {dyn_to_thresh/max(static_to_thresh,1):.2f}x)")
     print(f"  Async  : {async_to_thresh}  (slowdown {async_to_thresh/max(static_to_thresh,1):.2f}x)")

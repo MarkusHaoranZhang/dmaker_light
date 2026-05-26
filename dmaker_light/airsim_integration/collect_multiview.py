@@ -35,7 +35,7 @@ import numpy as np
 try:
     from projectairsim import Drone, ProjectAirSimClient, World
     from projectairsim.utils import projectairsim_log
-except ImportError as e:
+except ImportError:
     print(
         "ProjectAirSim Python client is not installed.\n"
         "Install with:\n"

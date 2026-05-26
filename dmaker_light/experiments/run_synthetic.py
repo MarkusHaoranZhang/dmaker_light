@@ -17,20 +17,18 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Sequence
+from typing import Dict, List
 
 import numpy as np
 import pandas as pd
 
 from ..core.bayesian_filter import bayesian_consensus
-from ..core.bpa import BPA
 from ..core.d_maker import DMaker
 from ..core.dempster_consensus import dempster_consensus
 from ..core.diging import diging
 from ..core.maker import centralized_maker
 from ..core.majority_vote import majority_vote
 from ..datasets.synthetic import (
-    DEFAULT_RELIABILITY_TYPES,
     N_AGENTS,
     N_CLASSES,
     generate_dataset,
@@ -47,6 +45,11 @@ from ..eval.metrics import (
 from ..eval.stats import wilcoxon_compare
 from ..inference.extract_evidence import softmax_to_bpa, variable_weights_uniform
 from ..topology.graph import ring_graph
+
+
+def _fmt_cell(x) -> str:
+    """Format a numeric cell for the LaTeX table; render NaN as ``N/A``."""
+    return "N/A" if pd.isna(x) else f"{x:.3f}"
 
 
 @dataclass
@@ -179,7 +182,8 @@ def summarize(results, types) -> pd.DataFrame:
         brier = brier_score(labels, r.probs)
         ll = log_likelihood(labels, r.probs)
         if np.isnan(r.final_reliabilities).all():
-            wr = float("nan"); tr = float("nan")
+            wr = float("nan")
+            tr = float("nan")
         else:
             ground = np.tile(gt_rel, (r.final_reliabilities.shape[0], 1))
             wr = weight_reliability_separation(r.final_reliabilities, ground)
@@ -227,7 +231,7 @@ def render_table_block(df: pd.DataFrame) -> str:
         "Bayesian filtering": "Bayesian filtering",
         "Majority voting": "Majority voting",
     }
-    fmt = lambda x: "N/A" if pd.isna(x) else f"{x:.3f}"
+    fmt = _fmt_cell
     lines = [r"\multicolumn{6}{c}{Synthetic dataset}\\", r"\hline"]
     for m in order:
         row = df.loc[m]

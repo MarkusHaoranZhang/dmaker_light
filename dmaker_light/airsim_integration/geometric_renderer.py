@@ -261,8 +261,6 @@ def _rasterize_quad(image: np.ndarray, depth_buf: np.ndarray,
     if x_max < x_min or y_max < y_min:
         return
 
-    bx_w = x_max - x_min + 1
-    bx_h = y_max - y_min + 1
     ys_grid, xs_grid = np.meshgrid(
         np.arange(y_min, y_max + 1, dtype=np.float32),
         np.arange(x_min, x_max + 1, dtype=np.float32),

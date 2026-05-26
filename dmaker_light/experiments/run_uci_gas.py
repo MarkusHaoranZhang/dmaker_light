@@ -16,13 +16,11 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from typing import Dict, List, Sequence
 
 import numpy as np
 import pandas as pd
 
 from ..core.bayesian_filter import bayesian_consensus
-from ..core.bpa import BPA
 from ..core.d_maker import DMaker
 from ..core.dempster_consensus import dempster_consensus
 from ..core.diging import diging
@@ -47,6 +45,11 @@ from ..eval.metrics import (
 from ..eval.stats import wilcoxon_compare
 from ..inference.extract_evidence import softmax_to_bpa, variable_weights_uniform
 from ..topology.graph import floyd_warshall
+
+
+def _fmt_cell(x) -> str:
+    """Format a numeric cell for the LaTeX table; render NaN as ``N/A``."""
+    return "N/A" if pd.isna(x) else f"{x:.3f}"
 
 
 def build_sensor_grid_graph(rows: int = 4, cols: int = 4):
@@ -289,7 +292,8 @@ def main() -> None:
         brier = brier_score(labels, probs)
         ll = log_likelihood(labels, probs)
         if np.isnan(rels_mat).all():
-            wr = float("nan"); tr = float("nan")
+            wr = float("nan")
+            tr = float("nan")
         else:
             ground = np.tile(gt_rel, (rels_mat.shape[0], 1))
             wr = weight_reliability_separation(rels_mat, ground)
@@ -352,7 +356,7 @@ def main() -> None:
     lines = [r"\multicolumn{6}{c}{UCI gas sensor dataset}\\", r"\hline"]
     for m in methods:
         row = df.set_index("method").loc[m]
-        fmt = lambda x: "N/A" if pd.isna(x) else f"{x:.3f}"
+        fmt = _fmt_cell
         cells = [pretty[m], fmt(row["accuracy"]), fmt(row["f1"]),
                  fmt(row["brier"]), fmt(row["wr_separation"]),
                  fmt(row["traceability"])]

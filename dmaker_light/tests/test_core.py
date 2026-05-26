@@ -16,7 +16,6 @@ Tests cover:
 from __future__ import annotations
 
 import numpy as np
-import pytest
 
 from ..core.bpa import BPA, full_frame_mask, singleton_mask
 from ..core.d_maker import DMaker

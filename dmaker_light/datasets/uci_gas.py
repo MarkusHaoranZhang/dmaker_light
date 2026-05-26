@@ -26,8 +26,6 @@ We download the dataset on demand and cache it under ``data/uci_gas/``.
 
 from __future__ import annotations
 
-import io
-import sys
 import urllib.request
 import zipfile
 from dataclasses import dataclass
@@ -71,7 +69,7 @@ def _ensure_dataset(root: Path, force_download: bool = False) -> Path:
         return target
     archive = root / "uci_gas.zip"
     if not archive.exists() or force_download:
-        print(f"  Downloading UCI Gas Sensor archive (~70 MB)...", flush=True)
+        print("  Downloading UCI Gas Sensor archive (~70 MB)...", flush=True)
         urllib.request.urlretrieve(UCI_GAS_URL, archive)
     print(f"  Extracting to {root}...", flush=True)
     with zipfile.ZipFile(archive, "r") as zf:

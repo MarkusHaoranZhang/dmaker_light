@@ -14,12 +14,12 @@ Public entry point:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Callable, List, Optional, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Callable, List, Sequence
 
 import numpy as np
 
-from .bpa import BPA, EPS, intersection_table
+from .bpa import BPA, intersection_table
 from .maker import initial_mass, pairwise_combine
 
 

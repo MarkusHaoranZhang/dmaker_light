@@ -6,9 +6,9 @@ the source tree; instead, we publish them as a single GitHub Release asset
 and download them on demand.
 
 Usage:
-    python -m dmaker.download_checkpoints
-    python -m dmaker.download_checkpoints --skip-geometric
-    python -m dmaker.download_checkpoints --release-tag v1.0.0
+    python -m dmaker_light.download_checkpoints
+    python -m dmaker_light.download_checkpoints --skip-geometric
+    python -m dmaker_light.download_checkpoints --release-tag v1.0.0
 
 If the release URL is unreachable (e.g. running in an air-gapped environment),
 the script prints clear instructions for retraining locally with
@@ -28,7 +28,7 @@ from pathlib import Path
 
 # Replace this with the actual GitHub release once the repository is public.
 # The release should contain a single tarball named
-# ``d_maker_checkpoints_<TAG>.tar.gz`` whose layout is:
+# ``dmaker_light_checkpoints_<TAG>.tar.gz`` whose layout is:
 #   checkpoints/
 #     summary.json
 #     uav0_noise0.00.pt
@@ -38,8 +38,8 @@ from pathlib import Path
 #     uav0_geom_noise0.00.pt
 #     ... uav5_geom_noise0.30.pt
 RELEASE_URL_TEMPLATE = (
-    "https://github.com/markushaoranzhang/D-MAKER/releases/download/"
-    "{tag}/d_maker_checkpoints_{tag}.tar.gz"
+    "https://github.com/MarkusHaoranZhang/dmaker_light/releases/download/"
+    "{tag}/dmaker_light_checkpoints_{tag}.tar.gz"
 )
 EXPECTED_SHA256 = None  # fill in once the release is published
 

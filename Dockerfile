@@ -1,18 +1,18 @@
 ﻿# Reproduce the D-MAKER paper experiments inside a self-contained container.
 #
 # Build:
-#     docker build -t d_maker:1.0 -f Dockerfile .
+#     docker build -t dmaker_light:1.0 -f Dockerfile .
 #
 # Run the algorithm-only experiments (no GPU, no training, ~5 min):
-#     docker run --rm -v "$(pwd)/results:/work/results" d_maker:1.0 \
+#     docker run --rm -v "$(pwd)/results:/work/results" dmaker_light:1.0 \
 #         run_all.cmd --skip-train --skip-uci
 #
 # Run the full pipeline with GPU (requires nvidia-docker):
-#     docker run --rm --gpus all -v "$(pwd)/results:/work/results" d_maker:1.0 \
+#     docker run --rm --gpus all -v "$(pwd)/results:/work/results" dmaker_light:1.0 \
 #         run_all.cmd
 #
 # Note: this image does not include the trained ResNet-18 checkpoints.  Inside
-# the container, run ``python -m dmaker.download_checkpoints``
+# the container, run ``python -m dmaker_light.download_checkpoints``
 # to fetch them, or rerun ``train.train_resnet18`` to regenerate.
 
 FROM python:3.12-slim AS base
@@ -42,6 +42,6 @@ RUN pip install --upgrade pip \
 COPY . /work/.
 
 # Smoke test: make sure the unit tests pass at build time
-RUN python -m pytest dmaker/tests/test_core.py -q
+RUN python -m pytest dmaker_light/tests/test_core.py -q
 
 CMD ["bash"]

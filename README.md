@@ -37,6 +37,11 @@ What this package reproduces:
 
 ## Setup (one-time)
 
+```bash
+git clone https://github.com/MarkusHaoranZhang/dmaker_light.git
+cd dmaker_light
+```
+
 Pick **one** of the three install paths:
 
 ```bash
@@ -54,7 +59,7 @@ Optionally, fetch the 12 pre-trained ResNet-18 checkpoints (~150 MB) instead
 of retraining from scratch:
 
 ```bash
-python -m dmaker.download_checkpoints
+python -m dmaker_light.download_checkpoints
 ```
 
 Optional (for ProjectAirSim Stage B): an Unreal Engine 5.7 install with the
@@ -107,7 +112,7 @@ After ProjectAirSim is built and `Blocks.exe` is running with
 `airsim_integration/scene_swarm_6uav.jsonc` loaded:
 
 ```bash
-python -m dmaker.airsim_integration.collect_multiview \
+python -m dmaker_light.airsim_integration.collect_multiview \
     --num-targets 200 --output data/airsim_renders/
 ```
 

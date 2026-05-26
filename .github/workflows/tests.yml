@@ -45,13 +45,13 @@ jobs:
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
 
       - name: Run unit tests
-        run: python -m pytest dmaker/tests/ -v
+        run: python -m pytest dmaker_light/tests/ -v
 
       - name: Algorithm-only smoke run
         run: |
-          python -m dmaker.experiments.run_synthetic --trials 5 --timesteps 5 --output results/_ci_synthetic.csv
-          python -m dmaker.experiments.dry_run --seeds 3 --targets 30 --output results/_ci_uav.csv
-          python -m dmaker.experiments.run_ablation --seeds 3 --targets 30 --output results/_ci_ablation.csv
+          python -m dmaker_light.experiments.run_synthetic --trials 5 --timesteps 5 --output results/_ci_synthetic.csv
+          python -m dmaker_light.experiments.dry_run --seeds 3 --targets 30 --output results/_ci_uav.csv
+          python -m dmaker_light.experiments.run_ablation --seeds 3 --targets 30 --output results/_ci_ablation.csv
 
       - name: Upload CSVs
         if: always()

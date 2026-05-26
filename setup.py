@@ -25,7 +25,7 @@ REQUIREMENTS = [
 
 
 setup(
-    name="d_maker",
+    name="dmaker_light",
     version="1.0.0",
     description=(
         "Reference implementation and full experimental reproduction package "
@@ -35,10 +35,10 @@ setup(
     long_description=README,
     long_description_content_type="text/markdown",
     author="Haoran Zhang and the D-MAKER authors",
-    url="https://github.com/markushaoranzhang/D-MAKER",
+    url="https://github.com/MarkusHaoranZhang/dmaker_light",
     license="MIT",
     python_requires=">=3.9",
-    packages=find_packages(include=["dmaker", "dmaker.*"]),
+    packages=find_packages(include=["dmaker_light", "dmaker_light.*"]),
     install_requires=REQUIREMENTS,
     classifiers=[
         "Development Status :: 5 - Production/Stable",

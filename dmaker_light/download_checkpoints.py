@@ -77,8 +77,8 @@ def main() -> int:
         print(
             "\nThe release URL is currently a placeholder.  To regenerate the\n"
             "checkpoints locally, run:\n"
-            "  python -m dmaker.train.train_resnet18\n"
-            "  python -m dmaker.experiments.run_uav_swarm_geometric\n"
+            "  python -m dmaker_light.train.train_resnet18\n"
+            "  python -m dmaker_light.experiments.run_uav_swarm_geometric\n"
             "Both scripts populate the corresponding checkpoint directories.\n",
             file=sys.stderr,
         )

@@ -36,7 +36,7 @@ All three paths produce the same downstream tensor shape
   itself (training the ResNet-18s still uses CUDA when available).
 * Run end-to-end:
   ```cmd
-  python -m dmaker.experiments.run_uav_swarm_geometric ^
+  python -m dmaker_light.experiments.run_uav_swarm_geometric ^
       --epochs 8 --train-targets 1500 --eval-targets 600 ^
       --seeds 30 --max-targets 200 --test-noise 0.20 ^
       --output results/uav_swarm_geometric.csv

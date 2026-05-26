@@ -118,7 +118,7 @@ After successful completion, the editor can be launched manually:
 While the Blocks editor is running and the level is in **Play** mode:
 
 ```cmd
-python -m dmaker.airsim_integration.collect_multiview ^
+python -m dmaker_light.airsim_integration.collect_multiview ^
     --num-targets 200 ^
     --output data/airsim_renders
 ```
@@ -128,7 +128,7 @@ into `data/airsim_renders/`.  Re-run the standard training and inference
 scripts pointing at this directory:
 
 ```cmd
-python -m dmaker.train.train_resnet18 ^
+python -m dmaker_light.train.train_resnet18 ^
     --data-root data/airsim_renders ^
     --output checkpoints_airsim
 ```

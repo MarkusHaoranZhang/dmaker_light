@@ -13,7 +13,7 @@ This is the "real geometry" reproduction that bridges Stage A v2 (2D
 affines on CIFAR images) and Stage B (full UE5 photoreal renders).
 
 Usage:
-    python -m dmaker.experiments.run_uav_swarm_geometric \
+    python -m dmaker_light.experiments.run_uav_swarm_geometric \
         --epochs 8 --train-targets 1500 --eval-targets 400 --seeds 30
 """
 

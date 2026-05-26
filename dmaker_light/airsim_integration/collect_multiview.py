@@ -26,25 +26,33 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import sys
 from pathlib import Path
 
 import numpy as np
 
-try:
-    from projectairsim import Drone, ProjectAirSimClient, World
-    from projectairsim.utils import projectairsim_log
-except ImportError:
-    print(
-        "ProjectAirSim Python client is not installed.\n"
-        "Install with:\n"
-        "    pip install -e <repo>/client/python/projectairsim",
-        file=sys.stderr,
-    )
-    raise
-
 
 VEHICLE_CLASSES = ("car", "truck", "bus", "van")
+
+
+def _import_projectairsim():
+    """Import the optional ProjectAirSim client lazily.
+
+    Kept out of module top level so that `import dmaker_light.airsim_integration`
+    works for users who never run Stage B (the vast majority).  Raises a
+    user-friendly ImportError pointing at the install instructions when the
+    client is missing.
+    """
+    try:
+        from projectairsim import Drone, ProjectAirSimClient, World
+        from projectairsim.utils import projectairsim_log
+    except ImportError as e:
+        raise ImportError(
+            "ProjectAirSim Python client is not installed. Install with:\n"
+            "    pip install -e <repo>/client/python/projectairsim\n"
+            "See dmaker_light/airsim_integration/STAGE_B_SETUP.md for full "
+            "Stage B prerequisites (Unreal Engine 5.7, the UE plugin, etc.)."
+        ) from e
+    return Drone, ProjectAirSimClient, World, projectairsim_log
 
 
 def _save_image(msg: dict, path: Path) -> None:
@@ -57,6 +65,8 @@ def _save_image(msg: dict, path: Path) -> None:
 
 
 async def collect(num_targets: int, out_dir: Path) -> None:
+    Drone, ProjectAirSimClient, World, projectairsim_log = _import_projectairsim()
+
     out_dir.mkdir(parents=True, exist_ok=True)
     client = ProjectAirSimClient()
     client.connect()

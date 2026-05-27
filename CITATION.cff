@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software in your research, please cite both the software and the associated paper."
 title: "D-MAKER: Distributed Evidential Reasoning for Interpretable Collaborative Inference"
+version: "1.0.1"
+doi: 10.5281/zenodo.20404256
 url: "https://github.com/MarkusHaoranZhang/dmaker_light"
 repository-code: "https://github.com/MarkusHaoranZhang/dmaker_light"
 abstract: "Reference implementation and full experimental reproduction package for the D-MAKER framework, covering Sections 5.1.1, 5.2, 5.3, 5.4, and 5.5 of the paper. Includes the centralized MAKER fusion baseline, the distributed D-MAKER protocol, four distributed baselines (Dempster + Consensus, DIGing, Bayesian filter, majority voting), three datasets (synthetic Dirichlet sensors, UCI Gas Sensor Array Drift, simulated UAV swarm via three rendering paths), and Wilcoxon signed-rank significance testing."

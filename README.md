@@ -1,5 +1,6 @@
 ﻿# D-MAKER full experiment package
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20404256-blue)](https://doi.org/10.5281/zenodo.20404256)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -273,6 +274,8 @@ results/                                generated outputs (gitignored)
 
 ## Citation
 
+If you use this software in academic work, please cite the accompanying paper:
+
 ```bibtex
 @article{zhang2026dmaker,
   title  = {Distributed Evidential Reasoning for Interpretable Collaborative
@@ -282,3 +285,22 @@ results/                                generated outputs (gitignored)
   year   = {2026},
 }
 ```
+
+The software itself is permanently archived on Zenodo and can be cited as:
+
+```bibtex
+@software{zhang2026dmaker_light_software,
+  author    = {Zhang, Haoran and Xing, Lining and Zhou, Zhijie and Zhou, Guohui
+               and He, Wei and Zhang, Yuanlong and Li, Jun},
+  title     = {D-MAKER: Distributed Evidential Reasoning for Interpretable
+               Collaborative Inference (full reproduction package)},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.0.1},
+  doi       = {10.5281/zenodo.20404256},
+  url       = {https://doi.org/10.5281/zenodo.20404256}
+}
+```
+
+A machine-readable [`CITATION.cff`](CITATION.cff) is also provided for tools
+that support the Citation File Format.

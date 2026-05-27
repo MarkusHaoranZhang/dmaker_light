@@ -1,4 +1,4 @@
-﻿"""Reproduce the synthetic-dataset row of Table 4 (paper Section 5.1.1, row 1).
+﻿"""Generate the synthetic-dataset row of Table 4 (paper Section 5.1.1, row 1).
 
 Setup:
     * L = 8 agents on a ring graph (diameter 4).

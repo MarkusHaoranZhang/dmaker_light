@@ -1,6 +1,6 @@
 ﻿name: tests
 
-# Continuous-integration smoke tests for the D-MAKER reproduction package.
+# Continuous-integration smoke tests for the D-MAKER companion code.
 # Runs the unit-test suite plus the algorithm-only end-to-end pipeline on every
 # push and pull request, on Ubuntu and Windows, against Python 3.10/3.11/3.12.
 

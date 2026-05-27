@@ -1,8 +1,9 @@
 """D-MAKER: Distributed Evidential Reasoning for Interpretable Collaborative Inference.
 
-This is the *full* reproduction package accompanying the paper.  See
-``run_all.py`` (or ``run_all.cmd`` on Windows) for one-command reproduction
-of every figure and table in Sections 5.1.1, 5.2, 5.3, 5.4, and 5.5.
+This is the full companion code accompanying the paper.  See
+``run_all.py`` (or ``run_all.cmd`` on Windows) for one-command
+regeneration of every figure and table in Sections 5.1.1, 5.2, 5.3,
+5.4, and 5.5.
 
 The companion light-research edition is published as ``dmaker_night`` and
 shares no source files with this package.

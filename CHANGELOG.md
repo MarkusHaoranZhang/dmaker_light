@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to this reproduction package are documented in this file.
+All notable changes to this companion code are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -30,13 +30,13 @@ Initial public release accompanying the paper.
   log-likelihood, weight-reliability separation, conflict traceability
   (`eval/metrics.py`).
 - Wilcoxon signed-rank one-sided significance testing (`eval/stats.py`).
-- One-command end-to-end reproduction script (`run_all.cmd`).
+- One-command end-to-end runner script (`run_all.cmd`).
 - Tables 2, 3, 4 LaTeX rendering plus Figures 1, 4, 5, 6, 7 PDF generation.
 - Section 5.5 dynamic + asynchronous robustness experiments.
 - 9 pytest sanity tests covering the core algorithms and the geometric
   renderer.
 
-### Reproduced numbers (real ResNet-18, 30 seeds, 200 targets per seed)
+### Measured numbers (real ResNet-18, 30 seeds, 200 targets per seed)
 
 - D-MAKER accuracy: 0.840 +/- 0.020 (paper: 0.896).
 - D-MAKER significantly outperforms every distributed baseline at p < 1e-14

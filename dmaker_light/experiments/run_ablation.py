@@ -1,4 +1,4 @@
-﻿"""Reproduce the ablation study in Table 3 of the paper.
+﻿"""Generate the ablation study in Table 3 of the paper.
 
 Section 5.3 ablates four components of D-MAKER:
     (i)   no reliability distinction (r_i^{(t)} = 1 for all)

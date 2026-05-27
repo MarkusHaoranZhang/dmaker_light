@@ -1,4 +1,4 @@
-﻿"""Reproduce Figure 6 of the paper (convergence rate by topology).
+﻿"""Generate Figure 6 of the paper (convergence rate by topology).
 
 Section 5.5 of the paper:
     "Figure 6 compares the convergence trajectories of D-MAKER on line, ring,

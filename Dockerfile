@@ -1,4 +1,4 @@
-﻿# Reproduce the D-MAKER paper experiments inside a self-contained container.
+﻿# Run the D-MAKER paper experiments inside a self-contained container.
 #
 # Build:
 #     docker build -t dmaker_light:1.0 -f Dockerfile .
@@ -38,7 +38,7 @@ COPY requirements.txt /tmp/requirements.txt
 RUN pip install --upgrade pip \
     && pip install -r /tmp/requirements.txt
 
-# Copy the reproduction package
+# Copy the companion code
 COPY . /work/.
 
 # Smoke test: make sure the unit tests pass at build time

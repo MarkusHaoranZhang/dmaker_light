@@ -1,4 +1,4 @@
-﻿"""Render a top-level architecture diagram for the D-MAKER reproduction package.
+﻿"""Render a top-level architecture diagram for the D-MAKER companion code.
 
 Run:
     python docs/architecture.py
@@ -76,7 +76,7 @@ def render(out_path: str | Path) -> None:
 
     # Title
     ax.text(6.5, 7.85,
-            "D-MAKER reproduction package - module layout",
+            "D-MAKER companion code - module layout",
             ha="center", va="bottom", fontsize=14, fontweight="bold")
 
     # Legend

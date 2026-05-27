@@ -1,4 +1,4 @@
-﻿"""Reproduce Figure 4 of the paper (effect of mis-specified dependence).
+﻿"""Generate Figure 4 of the paper (effect of mis-specified dependence).
 
 Section 5.5 of the paper:
     "We simulate a scenario where two reliable agents share the same sensor

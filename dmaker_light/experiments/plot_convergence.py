@@ -1,4 +1,4 @@
-﻿"""Reproduce Figure 1 of the paper (probability mass + reliability trajectories).
+﻿"""Generate Figure 1 of the paper (probability mass + reliability trajectories).
 
 Section 5.2 of the paper:
     "Figure 1 shows the probability mass trajectories on a 3-agent line graph
@@ -29,7 +29,7 @@ from ..topology.graph import hexagon_ring, line_graph
 
 def trajectory_3agent_line() -> tuple[list[list[BPA]], list[list[float]],
                                       np.ndarray]:
-    """Reproduce the demo from Section 5.2: two reliable + one conflicting.
+    """Section 5.2 demo: two reliable + one conflicting agent.
 
     Per the paper:
         "the estimated reliability r_i of the conflicting agent drops from

@@ -1,4 +1,4 @@
-﻿"""Reproduce Table 4 (UAV swarm rows) of the D-MAKER paper.
+﻿"""Generate Table 4 (UAV swarm rows) of the D-MAKER paper.
 
 This script orchestrates the entire experiment:
 

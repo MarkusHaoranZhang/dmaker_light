@@ -1,4 +1,4 @@
-﻿"""Reproduce the UCI gas sensor row of Table 4 (paper Section 5.1.1, row 2).
+﻿"""Generate the UCI gas sensor row of Table 4 (paper Section 5.1.1, row 2).
 
 Setup:
     * L = 16 metal-oxide sensors, each treated as one agent.

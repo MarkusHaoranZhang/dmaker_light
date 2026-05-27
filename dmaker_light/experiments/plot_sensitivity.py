@@ -1,4 +1,4 @@
-﻿"""Reproduce Figure 7 of the paper: D-MAKER sensitivity to gamma and epsilon.
+﻿"""Generate Figure 7 of the paper: D-MAKER sensitivity to gamma and epsilon.
 
 Section 5.5 of the paper:
     "Figure 7 shows that D-MAKER's accuracy is stable for gamma in [0.2, 1.0]

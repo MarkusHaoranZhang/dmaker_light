@@ -9,7 +9,7 @@ Differences from ``run_uav_swarm`` (Stage A v2):
 * The downstream fusion algorithm + metrics are identical (we re-use the
   same ``run_experiment`` and ``summarize`` from ``run_uav_swarm``).
 
-This is the "real geometry" reproduction that bridges Stage A v2 (2D
+This is the "real geometry" rendering path that bridges Stage A v2 (2D
 affines on CIFAR images) and Stage B (full UE5 photoreal renders).
 
 Usage:

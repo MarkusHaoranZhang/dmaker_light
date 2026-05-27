@@ -2,11 +2,11 @@
 
 The paper's UAV swarm experiment (Section 5.1.1, row 3) describes "6 UAVs
 [that] observe ground vehicles from different angles and distances."  This
-package supports **three** reproductions of that setup, in order of fidelity:
+package supports **three** rendering paths for that setup, in order of fidelity:
 
 | Path | Backend | Setup time | Per-target time | Use when |
 |---|---|---:|---:|---|
-| Stage A v2 | numpy + PIL on CIFAR-10 vehicles | ~1 min (CIFAR DL) | ~1 ms | Default; reproduces every paper figure |
+| Stage A v2 | numpy + PIL on CIFAR-10 vehicles | ~1 min (CIFAR DL) | ~1 ms | Default; covers every paper figure |
 | Stage B Lite | numpy software rasterizer (this folder) | none | ~7 ms | Want true 3D viewpoints without UE5 |
 | Stage B | UE5 + ProjectAirSim Blocks | 2-4 hours, ~75 GB | ~30 ms | Reviewer asks for photoreal renders |
 
@@ -20,7 +20,7 @@ All three paths produce the same downstream tensor shape
 * Each UAV's view is a deterministic 2D affine + brightness transform of
   a CIFAR-10 vehicle image.  4 classes are derived from the 2 CIFAR
   vehicle classes via class-conditioned shape distortions.
-* Reproduced numbers match Table 4 row 3 within published variance.
+* Measured numbers match Table 4 row 3 within published variance.
 
 ## Stage B Lite (this folder, fully automated)
 
@@ -52,9 +52,9 @@ build, Blocks plugin build, multi-view collector run).
 
 * Source: ``collect_multiview.py`` + ``scene_swarm_6uav.jsonc``.
 * Captures real 6-DoF UE5 renders of UAVs orbiting ground vehicles.
-* Stage B exists as the "gold standard" reproduction option but is
+* Stage B exists as the "gold standard" rendering path but is
   **not** required for any paper figure; Stage A v2 and Stage B Lite
-  reproduce the same numerical conclusions (D-MAKER significantly
+  produce the same numerical conclusions (D-MAKER significantly
   beats every distributed baseline in Wilcoxon signed-rank at p < 1e-14).
 
 ## Mapping to paper claims

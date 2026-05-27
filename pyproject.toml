@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dmaker_light"
 version = "1.0.0"
-description = "D-MAKER: Distributed Evidential Reasoning for Interpretable Collaborative Inference - full reproduction package"
+description = "D-MAKER: Distributed Evidential Reasoning for Interpretable Collaborative Inference - full companion code"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }

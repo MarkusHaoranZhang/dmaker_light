@@ -8,7 +8,7 @@
 [![Reproducibility](https://img.shields.io/badge/reproducibility-1--command-blue.svg)](run_all.cmd)
 [![Code Style: PEP 8](https://img.shields.io/badge/code%20style-PEP%208-orange.svg)](https://peps.python.org/pep-0008/)
 
-Complete reproduction of Sections 5.1.1, 5.2, 5.3, 5.4, and 5.5 of:
+Complete companion code for Sections 5.1.1, 5.2, 5.3, 5.4, and 5.5 of:
 
 > Zhang, Xing, Zhou, Zhou, He, Zhang, Li.
 > *Distributed Evidential Reasoning for Interpretable Collaborative Inference:
@@ -19,7 +19,7 @@ See [CITATION.cff](CITATION.cff) for citation metadata and
 
 ![Architecture](docs/architecture.png)
 
-What this package reproduces:
+What this package covers:
 
 | Paper element | Implementation |
 |---|---|
@@ -66,7 +66,7 @@ python -m dmaker_light.download_checkpoints
 Optional (for ProjectAirSim Stage B): an Unreal Engine 5.7 install with the
 plugin built.  See `dmaker_light/airsim_integration/STAGE_B_SETUP.md`.
 
-## Reproduce in one command
+## Run in one command
 
 Cross-platform (Linux / macOS / Windows):
 
@@ -96,7 +96,7 @@ Wall-clock estimates on Ryzen AI 9 HX 370 + RTX 5070 laptop:
 
 Full run end-to-end: about 80 minutes (Stage A + Stage B Lite, no UE5).
 
-## Three reproduction tracks
+## Three rendering tracks for the UAV experiment
 
 ### Track 1 — synthetic softmaxes (fastest, default for Table 4 row 3)
 `experiments.dry_run` synthesizes per-UAV softmax outputs whose argmax
@@ -113,8 +113,8 @@ validation split and runs the same fusion + evaluation pipeline.
 `experiments.run_uav_swarm_geometric` trains the 6 ResNet-18s on
 software-rasterized 3D vehicle renders captured from 6 hexagonal-ring UAV
 cameras (28 m radius, 18 m height, 40 deg FoV, 32x32 image at evaluation).
-This is the closest-to-paper-language reproduction that does not require
-Unreal Engine.  See ``airsim_integration/README.md``.
+This is the rendering path that most closely matches the paper's Section 5.1.1
+description without requiring Unreal Engine.  See ``airsim_integration/README.md``.
 
 ### Track 4 — ProjectAirSim live renders (optional Stage B, requires UE5)
 After ProjectAirSim is built and `Blocks.exe` is running with
@@ -143,9 +143,9 @@ The other two datasets (`run_synthetic.py` and `run_uci_gas.py`) follow the
 recipes in the paper for L=8 controlled Dirichlet sensors and L=16 metal-oxide
 sensors respectively.
 
-## Numbers reproduced (real ResNet-18 + 30 seeds + 200 targets)
+## Measured numbers (real ResNet-18 + 30 seeds + 200 targets)
 
-| Method | Paper Acc | Stage A v2 Acc (CIFAR) | Stage B Lite Acc (3D geom) | Paper W-R Sep | Reproduced |
+| Method | Paper Acc | Stage A v2 Acc (CIFAR) | Stage B Lite Acc (3D geom) | Paper W-R Sep | Measured |
 |---|---:|---:|---:|---:|---:|
 | Centralized MAKER | 0.912 | **0.866 ± 0.016** | 0.980 ± 0.009 | N/A | N/A |
 | **D-MAKER** | **0.896** | **0.840 ± 0.020** | **0.963 ± 0.012** | **0.89** | **0.91 / 0.78** |
@@ -157,12 +157,13 @@ sensors respectively.
 **Reading the two columns**
 
 * Stage A v2 (CIFAR-vehicle 4-class with per-UAV 2D affines) is the *paper-grade*
-  reproduction.  It exposes per-UAV reliability heterogeneity in the 0.50-0.83
+  rendering path.  It exposes per-UAV reliability heterogeneity in the 0.50-0.83
   range, exactly the regime in which D-MAKER's iterative reliability
   discounting is supposed to help.  D-MAKER significantly beats every
   distributed baseline in Wilcoxon signed-rank at p < 1e-14.
 * Stage B Lite (true 3D rasterized renders from 6 hexagon-ring camera poses)
-  is the *closest-to-paper-language* reproduction without UE5.  At test-time
+  is the rendering path *most consistent with the Section 5.1.1 description*
+  without UE5.  At test-time
   noise 0.10 every UAV achieves 64-99% accuracy, so the fusion problem
   becomes nearly trivial; all methods converge to 96-100%.  D-MAKER's
   unique value here is **interpretability**: it is the only method that
@@ -182,8 +183,8 @@ dmaker_light/                           (repository root)
 ├── pyproject.toml                      (build + metadata)
 ├── requirements.txt                    (floor versions)
 ├── requirements-lock.txt               (versions used to publish)
-├── run_all.cmd                         (one-shot reproduction)
-├── Dockerfile                          (containerized reproduction)
+├── run_all.cmd                         (one-shot runner)
+├── Dockerfile                          (containerized runner)
 ├── LICENSE
 ├── CITATION.cff
 ├── CHANGELOG.md
@@ -293,7 +294,7 @@ The software itself is permanently archived on Zenodo and can be cited as:
   author    = {Zhang, Haoran and Xing, Lining and Zhou, Zhijie and Zhou, Guohui
                and He, Wei and Zhang, Yuanlong and Li, Jun},
   title     = {D-MAKER: Distributed Evidential Reasoning for Interpretable
-               Collaborative Inference (full reproduction package)},
+               Collaborative Inference (full companion code)},
   year      = {2026},
   publisher = {Zenodo},
   version   = {1.0.1},

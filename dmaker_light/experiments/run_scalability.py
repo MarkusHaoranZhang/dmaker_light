@@ -1,4 +1,4 @@
-﻿"""Reproduce Table 2 of the paper (communication scalability).
+﻿"""Generate Table 2 of the paper (communication scalability).
 
 Section 5.5 of the paper:
     "We further quantify the communication overhead as the network scales,

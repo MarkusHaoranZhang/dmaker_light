@@ -139,7 +139,7 @@ scaffolding is already in place in `airsim_integration/collect_multiview.py`.)
 
 ## What does Stage B add over the synthetic CIFAR pipeline?
 
-The synthetic pipeline (Stage A v2 in `train.data_loader`) reproduces every
+The synthetic pipeline (Stage A v2 in `train.data_loader`) covers every
 qualitative finding of the paper using CIFAR-vehicles + per-UAV deterministic
 view transforms.  Stage B replaces the view transforms with real UE5 6-DoF
 camera renders, which:

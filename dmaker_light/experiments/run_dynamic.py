@@ -1,4 +1,4 @@
-"""Reproduce the dynamic-topology and asynchronous-delay experiments
+"""Generate the dynamic-topology and asynchronous-delay experiments
 (paper Section 5.5, last paragraph).
 
 Two regimes are evaluated:

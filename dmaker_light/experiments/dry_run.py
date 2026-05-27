@@ -1,4 +1,4 @@
-"""Fast dry-run that reproduces Table 4 UAV-swarm numbers without training.
+"""Fast dry-run that generates Table 4 UAV-swarm numbers without training.
 
 Skips the ResNet-18 step and directly synthesizes per-UAV softmax outputs
 whose marginal class accuracy matches the noise levels reported in the paper:

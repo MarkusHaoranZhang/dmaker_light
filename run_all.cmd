@@ -1,5 +1,5 @@
 @echo off
-REM Reproduce all figures and tables for the D-MAKER paper experiments.
+REM Run all figures and tables for the D-MAKER paper experiments.
 REM Sections covered:
 REM   5.1.1  Datasets             (synthetic, UCI gas, simulated UAV swarm)
 REM   5.2    Preliminary studies  (Figure 1)
